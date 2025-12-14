@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>田中碧羽 ポートフォリオ | 日本大学理工学部</title>
+    <style>
+        /* === 基本設定 === */
+        :root {
+            --primary-dark: #001f3f; /* 濃い紺色/背景 */
+            --primary-light: #004d9c; /* 日大/ヒーロー青 */
+            --accent-yellow: #f7b731; /* アクセントカラー */
+            --text-light: #f4f4f4;
+            --text-dark: #333;
+            --card-bg: #ffffff;
+            --font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* === レイアウトと構造 === */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        /* === ヘッダー / ナビゲーション === */
+        .header {
+            background-color: rgba(0, 0, 0, 0.4); 
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+        }
+
+        .logo a {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--accent-yellow);
+            text-decoration: none;
+        }
+
+        .nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .nav ul li {
+            margin-left: 30px;
+        }
+
+        .nav ul li a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .nav ul li a:hover {
+            color: var(--accent-yellow);
+        }
+
+        /* === ヒーローセクション (陸上感と情報感の融合) === */
+        #hero {
+            position: relative;
+            height: 550px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* 陸上選手の画像を設定 */
+            background-image: url('https://via.placeholder.com/1200x550?text=陸上+ランナー+田中碧羽');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.6);
+            z-index: 1;
+        }
+        
+        .circuit-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* 回路図のパターンを背景に合成 (情報工学のイメージ) */
+            background: linear-gradient(rgba(0, 31, 63, 0.8), rgba(0, 31, 63, 0.5)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%23001f3f" width="100" height="100"/><path d="M 0 50 L 50 0 L 100 50 L 50 100 Z" fill="none" stroke="%23004d9c" stroke-width="1"/></svg>');
+            opacity: 0.3;
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            padding: 0 40px;
+        }
+
+        #hero h1 {
+            font-size: 4.5em;
+            margin: 0;
+            font-weight: 800;
+            line-height: 1.1;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        #hero p {
+            font-size: 1.2em;
+            font-weight: 300;
+            margin-top: 10px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-yellow);
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 25px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #e5a520;
+            transform: translateY(-2px);
+        }
+
+        /* === ガクチカセクション === */
+        #about {
+            background-color: var(--text-light);
+            color: var(--text-dark);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--text-dark);
+        }
+
+        .section-title h2 {
+            font-size: 2.2em;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            height: 3px;
+            width: 50px;
+            background-color: var(--primary-light);
+        }
+        
+        .about-content {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .profile-image-section {
+            flex-shrink: 0;
+            width: 300px;
+            height: 300px;
+            background-color: var(--primary-dark);
+            border-radius: 8px;
+            overflow: hidden;
+            /* 仮の画像 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1em;
+            color: var(--accent-yellow);
+            font-weight: bold;
+            border: 3px solid var(--primary-light);
+        }
+
+        .profile-text {
+            flex-grow: 1;
+        }
+
+        .profile-text h3 {
+            color: var(--primary-light);
+            font-size: 1.4em;
+            margin-top: 0;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        /* === スキル (メダル) セクション === */
+        #skills {
+            background-color: var(--primary-dark);
+            padding: 80px 0;
+        }
+        
+        #skills h2 {
+             color: var(--text-light);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .skill-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            border-top: 4px solid var(--accent-yellow);
+        }
+
+        .icon {
+            font-size: 3em;
+            color: var(--accent-yellow);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .skill-card h4 {
+            color: var(--text-light);
+            font-size: 1.2em;
+            margin-top: 0;
+        }
+
+        .skill-card p {
+            font-size: 0.9em;
+            color: var(--text-light);
+            opacity: 0.8;
+        }
+
+        /* === ポートフォリオセクション === */
+        #portfolio {
+            background-color: var(--text-light);
+            color: var(--text-dark);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .item-info {
+            padding: 20px;
+        }
+
+        .item-info h4 {
+            margin-top: 0;
+            color: var(--primary-light);
+            font-size: 1.1em;
+        }
+
+        .item-info p {
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        /* === フッター === */
+        .footer {
+            background-color: #111;
+            color: #ccc;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-container container">
+            <div class="logo">
+                <a href="#hero">TANAKA AOBA | NIHON UNIV.</a>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#about">自己紹介</a></li>
+                    <li><a href="#skills">能力</a></li>
+                    <li><a href="#portfolio">実績</a></li>
+                    <li><a href="#contact">連絡先</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="hero-img"></div>
+        <div class="circuit-overlay"></div>
+        <div class="hero-content">
+            <h1>田中 碧羽 (たなか あおば)</h1>
+            <p>日本大学 理工学部 **応用情報工学科** | 1年生</p>
+            <p>**陸上部** | AIに注力</p>
+            <a href="#about" class="cta-button">自己紹介を見る</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>ガクチカ</h2>
+            </div>
+            <div class="about-content">
+                <div class="profile-text">
+                    <h3>挑戦と自己管理の論理</h3>
+                    <p>高校時代、**陸上部（800m走）**に打ち込みました。最大の困難は、ベストタイムの更新が停滞し、さらに怪我に苦しんだことです。コーチ不在の中、私は**主体性を発揮**することを決意しました。</p>
+                    <p>目標達成に向けた努力として、専門書を読み込み、毎日の**睡眠時間と栄養摂取をデータ化**。「故障リスクを最小限に抑える体調管理」を徹底しました。また、自己ベストから逆算した**オリジナルの練習メニューを作成・実行**し、試行錯誤を重ねました。</p>
+                    <p>結果、最後の大会で自己記録を**3秒も大幅更新**しました。この経験から、目標達成のために周囲に頼らず、**論理的に課題を特定し、自己管理を通じて解決策を設計・実行できる力**を身につけました。これは、情報分野における**データ分析・モデル構築能力**に通じると確信しています。</p>
+                    <br>
+                    <h3>現在の関心</h3>
+                    <p>大学では、このデータに基づき結果を追求する経験を応用情報工学に活かし、特に**人工知能（AI）**を活用したパフォーマンス分析や、効率的なシステム開発に挑戦したいと考えています。</p>
+                </div>
+                <div class="profile-image-section">
+                    <img src="スクリーンショット.png" alt="ホームページのスクリーンショット">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>ポテンシャル（習得能力）🏅</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <span class="icon">📈</span>
+                    <h4>データに基づく課題分析力</h4>
+                    <p>体調や記録をデータ化し、停滞の原因を論理的に特定する力を養いました。これはAIのデータ前処理に応用できます。</p>
+                </div>
+                <div class="skill-card">
+                    <span class="icon">⏱️</span>
+                    <h4>自己管理・実行力</h4>
+                    <p>長期目標から逆算し、体調を徹底管理しながら計画（練習メニュー）をやり遂げる高い自律性。</p>
+                </div>
+                <div class="skill-card">
+                    <span class="icon">💡</span>
+                    <h4>論理的解決策の設計</h4>
+                    <p>専門書から知識を仕入れ、自己流ではなく**理論に基づいた**独自の解決策を設計・試行錯誤しました。</p>
+                </div>
+                <div class="skill-card">
+                    <span class="icon">💻</span>
+                    <h4>基礎プログラミング</h4>
+                    <p>1年次でC言語の基礎を習得。Pythonを自習しており、実践的なAI技術の学習に意欲的です。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>ポートフォリオ (現在の取り組み) 📁</h2>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="https://via.placeholder.com/300x180?text=Running+Track+Data" alt="陸上トラックとデータの画像">
+                    <div class="item-info">
+                        <h4>**競技データ分析**</h4>
+                        <p>高校時代の記録・体調データをPythonで可視化・分析し、最適化モデル構築に向けた基礎研究。</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://via.placeholder.com/300x180?text=AI+Python+Code" alt="PythonコードとAIの画像">
+                    <div class="item-info">
+                        <h4>AI/データサイエンス学習</h4>
+                        <p>Kaggleなどのプラットフォームを活用した、機械学習のチュートリアル実装記録。</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://via.placeholder.com/300x180?text=C+Language+Logic" alt="C言語コードの画像">
+                    <div class="item-info">
+                        <h4>C言語プログラミング課題</h4>
+                        <p>大学授業で習得した、データ構造やアルゴリズムの基礎的な実装物。</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://via.placeholder.com/300x180?text=Research+Report" alt="レポートの画像">
+                    <div class="item-info">
+                        <h4>応用情報工学レポート</h4>
+                        <p>関心のある分野（例：IoTとAIの連携）に関する自主的な調査・考察レポート。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container section-title">
+            <h2>連絡先 ✉️</h2>
+            <p style="color: var(--text-light);">ご興味をお持ちいただけましたら、是非ご連絡ください。</p>
+            <a href="mailto:your.email@example.com" class="cta-button">メールを送る</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 田中碧羽 All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
